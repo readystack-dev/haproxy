@@ -1,6 +1,6 @@
 # GENERATED L-009 hermetic C build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases; vendored source (in-tree deps) + extra build debs + runtime debs from Dockerfile.vendor.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cbuild
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cbuild
 # dpkg-install the vendored EXTRA build debs (pkg-config/libssl-dev/...) — gcc/make are in the builder.
 RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     set --; for f in /tmp/bdebs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/haproxy-src/ .
-ARG SOURCE_DATE_EPOCH=1795161056
+ARG SOURCE_DATE_EPOCH=1796190704
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 RUN make -j"$(nproc)" TARGET=linux-glibc USE_OPENSSL=1 USE_QUIC=1 USE_QUIC_OPENSSL_COMPAT=1 USE_LUA=1 USE_PCRE2=1 USE_PCRE2_JIT=1 USE_PROMEX=1
 RUN make install-bin PREFIX=/opt/haproxy
@@ -26,11 +26,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1795161056
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796190704
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795161056
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796190704
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'haproxy:x:99:99::/var/lib/haproxy:/bin/sh\n' >> /rootfs/etc/passwd && printf 'haproxy:x:99:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/var/lib/haproxy && chown -R 99:99 /rootfs/var/lib/haproxy
@@ -50,20 +50,24 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795161056
+ARG SOURCE_DATE_EPOCH=1796190704
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PATH=/opt/haproxy/sbin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.licenses="GPL-2.0-or-later AND LGPL-2.1-only"
 LABEL org.opencontainers.image.title="HAProxy"
-LABEL org.opencontainers.image.source="https://git.haproxy.org/git/haproxy-3.4.git"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/haproxy"
 LABEL org.opencontainers.image.description="HAProxy 3.4 LTS load balancer and proxy, compiled from source, non-root"
-LABEL org.opencontainers.image.version="3.4.6-CE-ubuntu24.04-r9"
+LABEL org.opencontainers.image.version="3.4.6-CE-ubuntu24.04-r10"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="haproxy"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-c"
 LABEL com.readystack.license.disclosure="This image includes HAProxy (https://www.haproxy.org/) built from the v3.4.6 source, distributed under the GNU GPL version 2 or later (LGPL 2.1 for its exportable header files) with an exemption for linking with OpenSSL. HAProxy is unmodified except that the unused third-party device-detection add-on directories (51Degrees, DeviceAtlas, WURFL) are removed before the build. The complete corresponding source is in the ReadyStack release archive and is available on request via contact@readystack.dev."
 LABEL org.opencontainers.image.revision="56332c50b5291cfbbfd440d958adc988fbf87e2f"
+LABEL readystack.upstream.source="https://git.haproxy.org/git/haproxy-3.4.git"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/haproxy"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/haproxy#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 HEALTHCHECK --interval=10s --timeout=30s --start-period=5s \
   CMD /usr/local/bin/rs-probe -code http://127.0.0.1:8080/healthz || exit 1
 USER haproxy

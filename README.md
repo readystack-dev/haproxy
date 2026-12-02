@@ -6,13 +6,13 @@
 
 # HAProxy: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/haproxy:3.4.6-CE-ubuntu24.04-r9`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/haproxy:3.4.6-CE-ubuntu24.04-r10`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [3.4.6-CE-ubuntu24.04-r9](https://github.com/readystack-dev/haproxy/releases/tag/3.4.6-CE-ubuntu24.04-r9)
-- Image: [`docker.io/readystack/haproxy:3.4.6-CE-ubuntu24.04-r9`](https://hub.docker.com/r/readystack/haproxy/tags), manifest digest `sha256:30e9f2c8165115a842c40c40bd719e0776acacc765e3bc9879c6b04042d892e7`
+- Release: [3.4.6-CE-ubuntu24.04-r10](https://github.com/readystack-dev/haproxy/releases/tag/3.4.6-CE-ubuntu24.04-r10)
+- Image: [`docker.io/readystack/haproxy:3.4.6-CE-ubuntu24.04-r10`](https://hub.docker.com/r/readystack/haproxy/tags), manifest digest `sha256:af019184585d2a6628e489835663c35762a874442817022492c490c981583424`
 - Product page: https://readystack.dev/products/haproxy
 - Source and build recipe: https://readystack.dev/products/haproxy/recipe
-- Build trail: https://readystack.dev/products/haproxy/trail/3.4.6-CE-ubuntu24.04-r9
+- Build trail: https://readystack.dev/products/haproxy/trail/3.4.6-CE-ubuntu24.04-r10
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=haproxy
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://www.haproxy.org/, https://g
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-22 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 10 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`haproxy`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-22; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/haproxy.
@@ -45,7 +45,7 @@ HAProxy is distributed under its upstream licence (GPL-2.0-or-later AND LGPL-2.1
 
 ## Download
 
-From the [3.4.6-CE-ubuntu24.04-r9 release](https://github.com/readystack-dev/haproxy/releases/tag/3.4.6-CE-ubuntu24.04-r9): `ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r9.tar.gz` (530.2 MB), SHA-256 `0f7eb3c829846d57dfa85bbab9b204e618c3d10c33477c6dd90ba74df2a46e48`.
+From the [3.4.6-CE-ubuntu24.04-r10 release](https://github.com/readystack-dev/haproxy/releases/tag/3.4.6-CE-ubuntu24.04-r10): `ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r10.tar.gz` (528.3 MB), SHA-256 `513615482f82ffeeff2cb42858596776721d8fbb5c7d525bcbc434e687a27bd2`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r9.rebuild.json.sigstore ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r9.rebuild.json
+  --bundle ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r10.rebuild.json.sigstore ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r10.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r9.tar.gz
-cd 3.4.6-CE-ubuntu24.04-r9
+tar -xpzf ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r10.tar.gz
+cd 3.4.6-CE-ubuntu24.04-r10
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r9.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-haproxy-3.4.6-CE-ubuntu24.04-r10.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

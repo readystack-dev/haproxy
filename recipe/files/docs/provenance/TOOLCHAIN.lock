@@ -27,22 +27,22 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1130,
+  "chain_id": 1341,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -91,9 +91,9 @@
     "install_prefix": "/opt/haproxy",
     "ref": "v3.4.6",
     "repo": "https://git.haproxy.org/git/haproxy-3.4.git",
-    "source_date_epoch": 1795161056,
+    "source_date_epoch": 1796190704,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.4.6-CE-ubuntu24.04-r9 was cut (2026-11-20T07:50:56Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 56332c50b529, dated 2026-09-28T14:04:34Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.4.6-CE-ubuntu24.04-r10 was cut (2026-12-02T05:51:44Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 56332c50b529, dated 2026-09-28T14:04:34Z (source.commit_epoch).",
     "source_prep": [
       "rm -rf addons/51degrees addons/deviceatlas addons/wurfl"
     ],
