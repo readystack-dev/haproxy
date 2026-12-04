@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:af019184585d2a6628e489835663c35762a874442817022492c490c981583424
-config_digest=sha256:f0c26bf207a1b150f48139183a93744e4807b796642b0c1cba1e26e07efdba78
-tag=readystack/haproxy:3.4.6-CE-ubuntu24.04-r10
+image_manifest_digest=sha256:5214421701db17571d9b7dd93fb913f83d9e424b2b744c102aa44b0f7ffed572
+config_digest=sha256:d201cd6e5e133682dbee3ddba4d8a07ae8f1cf3a3b84b88a75f544fba4429e93
+tag=readystack/haproxy:3.4.6-CE-ubuntu24.04-r11
 probe_port=8080
 probe_path=/healthz
 probe_timeout=180

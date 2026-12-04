@@ -24,10 +24,20 @@
       "min_version": "2.39-0ubuntu8.12",
       "package": "libc6",
       "reason": "UBUNTU-CVE-2026-84243: libc6 2.39-0ubuntu8.9 -> 2.39-0ubuntu8.12"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1341,
+  "chain_id": 1428,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -91,9 +101,9 @@
     "install_prefix": "/opt/haproxy",
     "ref": "v3.4.6",
     "repo": "https://git.haproxy.org/git/haproxy-3.4.git",
-    "source_date_epoch": 1796190704,
+    "source_date_epoch": 1796332954,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 3.4.6-CE-ubuntu24.04-r10 was cut (2026-12-02T05:51:44Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 56332c50b529, dated 2026-09-28T14:04:34Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 3.4.6-CE-ubuntu24.04-r11 was cut (2026-12-03T21:22:34Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 56332c50b529, dated 2026-09-28T14:04:34Z (source.commit_epoch).",
     "source_prep": [
       "rm -rf addons/51degrees addons/deviceatlas addons/wurfl"
     ],
